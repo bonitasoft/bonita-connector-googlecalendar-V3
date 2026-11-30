@@ -80,7 +80,8 @@ public abstract class CalendarConnector extends AbstractConnector {
     public static final String OUTPUT_GUESTS_CAN_MODIFY = "guestsCanModify";
     public static final String OUTPUT_GUESTS_CAN_SEE_OTHER_GUESTS = "guestsCanSeeOtherGuests";
 
-    private static final JsonFactory JSON_FACTORY = GsonFactory.getDefaultInstance();
+    // package-private for CalendarConnectorTest
+    static final JsonFactory JSON_FACTORY = GsonFactory.getDefaultInstance();
 
     @Override
     public void validateInputParameters() throws ConnectorValidationException {

@@ -112,4 +112,18 @@ class CalendarConnectorTest {
                 .contains(expectedOutputs)
                 .hasSize(expectedOutputs.length);
     }
+
+    @Test
+    void json_factory_should_read_and_write_calendar_events() throws Exception {
+        String json = "{\"summary\":\"Smoke\",\"start\":{\"date\":\"2026-12-01\"},"
+                + "\"attendees\":[{\"email\":\"john@example.com\"}]}";
+
+        Event event = CalendarConnector.JSON_FACTORY.fromString(json, Event.class);
+
+        assertThat(event.getSummary()).isEqualTo("Smoke");
+        assertThat(event.getStart().getDate()).hasToString("2026-12-01");
+        assertThat(event.getAttendees()).extracting(EventAttendee::getEmail).containsExactly("john@example.com");
+        assertThat(CalendarConnector.JSON_FACTORY.fromString(CalendarConnector.JSON_FACTORY.toString(event), Event.class))
+                .isEqualTo(event);
+    }
 }
